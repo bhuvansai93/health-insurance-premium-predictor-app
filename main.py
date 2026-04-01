@@ -1,4 +1,4 @@
-```python
+
 import streamlit as st
 from prediction_helper import predict
 
@@ -80,4 +80,4 @@ if st.button("💰 Predict Annual Premium"):
 
     except Exception as e:
         st.error(f"❌ Error: {e}")
-```
+
