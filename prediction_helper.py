@@ -69,8 +69,6 @@ def preprocess_input(input_dict):
         elif key == 'Genetical Risk':
             df['genetical_risk'] = value
 
-        elif key == 'Age Bucket':
-            age_bucket = value
 
         # -------- INSURANCE PLAN --------
         elif key == 'Insurance Plan':

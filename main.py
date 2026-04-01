@@ -147,20 +147,16 @@ with st.container():
 
     st.markdown("### ⚖️ Risk Profile")
 
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2, c3 = st.columns(3)
 
     with c1:
-        age_bucket = st.number_input("Age Bucket", 1, 5, 2)
-
-    with c2:
         bmi_category = st.selectbox("BMI Category", categorical_options["BMI Category"])
 
-    with c3:
+    with c2:
         smoking_status = st.selectbox("Smoking", categorical_options["Smoking Status"])
 
-    with c4:
+    with c3:
         genetical_risk = st.number_input("Genetical Risk", 0, 5, 2)
-
 
 
 # ================= EMPLOYMENT =================
@@ -205,7 +201,6 @@ if st.button("💰 Predict Annual Premium"):
         "Gender": gender,
         "Marital Status": marital_status,
         "Number Of Dependants": number_of_dependants,
-        "Age Bucket": age_bucket,
         "BMI Category": bmi_category,
         "Smoking Status": smoking_status,
         "Genetical Risk": genetical_risk,
