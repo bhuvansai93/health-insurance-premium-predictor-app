@@ -1,3 +1,4 @@
+
 import streamlit as st
 from prediction_helper import predict
 from streamlit_lottie import st_lottie
@@ -8,6 +9,19 @@ st.set_page_config(
     page_title="Health Insurance Premium Predictor",
     layout="centered"
 )
+
+# ================= DEBUG START =================
+st.write("App started successfully ✅")
+
+# ================= SAFE LOTTIE =================
+def load_lottie(url):
+    try:
+        r = requests.get(url)
+        if r.status_code == 200:
+            return r.json()
+        return None
+    except:
+        return None
 
 # ================= CSS =================
 st.markdown("""
@@ -84,17 +98,16 @@ div.stButton > button {
 </style>
 """, unsafe_allow_html=True)
 
-
 # ================= HEADER =================
-def load_lottie(url):
-    return requests.get(url).json()
-
 doctor_animation = load_lottie("https://assets2.lottiefiles.com/packages/lf20_5njp3vgg.json")
 
 col1, col2 = st.columns([1, 2])
 
 with col1:
-    st_lottie(doctor_animation, height=150)
+    if doctor_animation:
+        st_lottie(doctor_animation, height=150)
+    else:
+        st.write("🩺")
 
 with col2:
     st.markdown("""
@@ -123,83 +136,62 @@ categorical_options = {
 }
 
 # ================= PERSONAL =================
-with st.container():
-    st.markdown("### 👤 Personal Information")
+st.markdown("### 👤 Personal Information")
+c1, c2, c3, c4 = st.columns(4)
 
-    c1, c2, c3, c4 = st.columns(4)
+with c1:
+    age = st.number_input("Age", 0, 100, 30)
 
-    with c1:
-        age = st.number_input("Age", 0, 100, 30)
+with c2:
+    gender = st.selectbox("Gender", categorical_options["Gender"])
 
-    with c2:
-        gender = st.selectbox("Gender", categorical_options["Gender"])
+with c3:
+    marital_status = st.selectbox("Marital Status", categorical_options["Marital Status"])
 
-    with c3:
-        marital_status = st.selectbox("Marital Status", categorical_options["Marital Status"])
-
-    with c4:
-        number_of_dependants = st.number_input("Dependants", 0, 10, 1)
-
-
+with c4:
+    number_of_dependants = st.number_input("Dependants", 0, 10, 1)
 
 # ================= RISK =================
-with st.container():
+st.markdown("### ⚖️ Risk Profile")
+c1, c2, c3, c4 = st.columns(4)
 
-    st.markdown("### ⚖️ Risk Profile")
+with c1:
+    age_bucket = st.number_input("Age Bucket", 1, 5, 2)
 
-    c1, c2, c3, c4 = st.columns(4)
+with c2:
+    bmi_category = st.selectbox("BMI Category", categorical_options["BMI Category"])
 
-    with c1:
-        age_bucket = st.number_input("Age Bucket", 1, 5, 2)
+with c3:
+    smoking_status = st.selectbox("Smoking", categorical_options["Smoking Status"])
 
-    with c2:
-        bmi_category = st.selectbox("BMI Category", categorical_options["BMI Category"])
-
-    with c3:
-        smoking_status = st.selectbox("Smoking", categorical_options["Smoking Status"])
-
-    with c4:
-        genetical_risk = st.number_input("Genetical Risk", 0, 5, 2)
-
-
+with c4:
+    genetical_risk = st.number_input("Genetical Risk", 0, 5, 2)
 
 # ================= EMPLOYMENT =================
-with st.container():
+st.markdown("### 💼 Employment")
+c1, c2, c3 = st.columns(3)
 
-    st.markdown("### 💼 Employment")
+with c1:
+    employment_status = st.selectbox("Employment", categorical_options["Employment Status"])
 
-    c1, c2, c3 = st.columns(3)
+with c2:
+    income_lakhs = st.number_input("Income (Lakhs ₹)", 0.0, 50.0, 8.0)
 
-    with c1:
-        employment_status = st.selectbox("Employment", categorical_options["Employment Status"])
-
-    with c2:
-        income_lakhs = st.number_input("Income (Lakhs ₹)", 0.0, 50.0, 8.0)
-
-    with c3:
-        region = st.selectbox("Region", categorical_options["Region"])
-
-
+with c3:
+    region = st.selectbox("Region", categorical_options["Region"])
 
 # ================= MEDICAL =================
-with st.container():
+st.markdown("### 🩺 Medical Profile")
+c1, c2 = st.columns(2)
 
-    st.markdown("### 🩺 Medical Profile")
+with c1:
+    medical_history = st.selectbox("Medical History", categorical_options["Medical History"])
 
-    c1, c2 = st.columns(2)
-
-    with c1:
-        medical_history = st.selectbox("Medical History", categorical_options["Medical History"])
-
-    with c2:
-        insurance_plan = st.selectbox("Insurance Plan", categorical_options["Insurance Plan"])
-
+with c2:
+    insurance_plan = st.selectbox("Insurance Plan", categorical_options["Insurance Plan"])
 
 # ================= PREDICTION =================
-
-
 if st.button("💰 Predict Annual Premium"):
-
     input_dict = {
         "Age": age,
         "Gender": gender,
@@ -216,11 +208,15 @@ if st.button("💰 Predict Annual Premium"):
         "Insurance Plan": insurance_plan
     }
 
-    premium = predict(input_dict)
+    try:
+        premium = predict(input_dict)
 
-    st.markdown(f"""
-    <div class = 'card fade-in'>
-        <h4>💰 Estimated Premium</h4>
-        <h1 style="color:#00C9A7;">₹ {premium}</h1>
-    </div>
-    """, unsafe_allow_html=True)
+        st.markdown(f"""
+        <div class='card fade-in'>
+            <h4>💰 Estimated Premium</h4>
+            <h1 style="color:#00C9A7;">₹ {premium}</h1>
+        </div>
+        """, unsafe_allow_html=True)
+
+    except Exception as e:
+        st.error(f"❌ Error in prediction: {e}")
