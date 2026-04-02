@@ -114,7 +114,7 @@ streamlit run main.py
 | Income          | 8 Lakhs       |
 | Medical History | No Disease    |
 
-👉 Output: **Estimated Premium**
+👉 Output: **Estimated Premium** - **7531**
 
 ---
 
