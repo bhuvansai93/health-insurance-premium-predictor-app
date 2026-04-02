@@ -1,5 +1,144 @@
-# health-insurance-premium-predictor-app
-An end-to-end machine learning project that predicts health insurance premiums using real-world data. Includes data preprocessing, feature engineering, model building, evaluation, and a user-friendly Streamlit web application. -CodeBasics ML Project
+# 🏥 Health Insurance Premium Prediction App
 
-#Streamlit App Link
-https://health-insurance-premium-predictor-app.streamlit.app/
+An end-to-end **Machine Learning + Streamlit web application** that predicts the **annual health insurance premium** based on user inputs such as age, lifestyle, medical history, and income.
+
+---
+
+## 🚀 Live Demo
+
+👉 Deployed on Streamlit Cloud - https://health-insurance-premium-predictor-app.streamlit.app/
+
+---
+
+## 📌 Project Overview
+
+This project uses a trained ML model to estimate insurance premiums by analyzing multiple risk factors including:
+
+* 👤 Personal details (Age, Gender, Dependants)
+* ⚖️ Health & risk profile (BMI, Smoking, Genetic risk)
+* 💼 Financial & employment status
+* 🩺 Medical history
+
+The application provides a **real-time premium estimate** using an intuitive web interface.
+
+---
+
+## 🧠 Machine Learning Model
+
+* Algorithm Used: **Regression Model (e.g., Random Forest / XGBoost)**
+* Libraries:
+
+  * `scikit-learn`
+  * `pandas`
+  * `numpy`
+  * `joblib`
+
+The model was trained on structured health insurance data and optimized for prediction accuracy.
+
+---
+
+## 🖥️ Tech Stack
+
+* **Frontend/UI**: Streamlit
+* **Backend**: Python
+* **ML Libraries**: scikit-learn, XGBoost
+* **Deployment**: Streamlit Cloud
+
+---
+
+## 📂 Project Structure
+
+```bash
+health-insurance-premium-predictor-app/
+│
+├── main.py                  # Streamlit app (UI)
+├── prediction_helper.py     # Model loading & prediction logic
+├── model.pkl                # Trained ML model
+├── requirements.txt         # Dependencies
+├── .streamlit/
+│   └── config.toml          # Streamlit configuration
+└── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/bhuvansai93/health-insurance-premium-predictor-app.git
+cd health-insurance-premium-predictor-app
+```
+
+### 2️⃣ Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3️⃣ Run the app
+
+```bash
+streamlit run main.py
+```
+
+---
+
+## 📊 Features
+
+* ✅ User-friendly input interface
+* ✅ Real-time premium prediction
+* ✅ Handles multiple health & lifestyle factors
+* ✅ Deployed and accessible online
+* ✅ Lightweight and fast
+
+---
+
+## 📸 Screenshots
+
+*(Add screenshots of your app here)*
+
+---
+
+## 🔍 Example Input
+
+| Feature         | Example Value |
+| --------------- | ------------- |
+| Age             | 30            |
+| BMI Category    | Normal        |
+| Smoking Status  | No Smoking    |
+| Income          | 8 Lakhs       |
+| Medical History | No Disease    |
+
+👉 Output: **Estimated Premium**
+
+---
+
+## 🎯 Future Improvements
+
+* 📈 Improve model accuracy with more data
+* 📊 Add visual analytics dashboard
+* 🌐 Deploy using Docker / AWS
+* 🔐 Add user authentication
+
+---
+
+## 👨‍💻 Author
+
+**Puchakayala Bhuvana Sai**
+🎓 MSc Data Science Student
+🏫 University of Hertfordshire
+
+---
+
+## ⭐ Acknowledgements
+
+* Streamlit for easy web deployment
+* Open-source ML libraries
+
+---
+
+## 📜 License
+
+This project is for educational purposes.
