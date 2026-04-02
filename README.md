@@ -97,7 +97,10 @@ streamlit run main.py
 
 ## 📸 Screenshots
 
-*(Add screenshots of your app here)*
+<img width="1208" height="796" alt="1_hpp" src="https://github.com/user-attachments/assets/02caf4c5-f2c2-4356-a133-84208d39d14f" />
+<img width="1163" height="842" alt="2_hpp" src="https://github.com/user-attachments/assets/8b2687b3-04d3-46b9-896f-0501283c4594" />
+
+
 
 ---
 
